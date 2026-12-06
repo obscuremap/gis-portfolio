@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nils Bergmann — GIS Portfolio</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg:      #17191d;   /* page background — dark charcoal */
+    --bg-2:    #1f2227;   /* slightly lighter dark */
+    --card:    #fbfaf7;   /* panels — off white */
+    --ink:     #1f1d1a;   /* text on panels */
+    --muted:   #6d675e;   /* secondary text on panels */
+    --accent:  #b04a22;   /* rust, on light panels */
+    --accent-l: #e0804c;  /* lighter rust, on dark background */
+    --accent-soft: #f3e5db;
+    --line:    #d9d2c5;   /* rules on panels */
+    --line-d:  #343a42;   /* rules on dark background */
+    --nav-h: 62px;
+    --r: 6px;            /* border radius */
+    --shadow: 0 8px 26px rgba(0, 0, 0, 0.35);
+    --shadow-hi: 0 12px 34px rgba(0, 0, 0, 0.45);
+  }
+
+  html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + 20px); }
+
+  body {
+    font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.7;
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4 { font-family: "Oswald", "Arial Narrow", Arial, sans-serif; }
+
+  img { max-width: 100%; height: auto; display: block; }
+
+  .container { max-width: 1140px; margin: 0 auto; padding: 0 28px; }
+  section { padding: 50px 0; }
+
+  /* ---------- SECTION header (big, colored) ---------- */
+  .section-head { display: flex; align-items: center; gap: 20px; margin-bottom: 40px; }
+  .section-head .num {
+    font-size: 1.05rem; font-weight: 600; letter-spacing: 2px; color: #17191d;
+    background: var(--accent-l); padding: 11px 17px; border-radius: var(--r);
+    line-height: 1; align-self: stretch; display: flex; align-items: center;
+  }
+  .section-head h2 {
+    font-size: 2.4rem; font-weight: 500; letter-spacing: 4px;
+    text-transform: uppercase; line-height: 1; color: var(--accent-l);
+  }
+  .section-head::after { content: ""; flex: 1; height: 1px; background: var(--line-d); }
+
+  /* ---------- Panels ---------- */
+  .card {
+    background: var(--card);
+    border: 1px solid rgba(0,0,0,0.10);
+    border-radius: var(--r);
+    box-shadow: var(--shadow);
+    padding: 40px 52px;
+    margin-bottom: 34px;
+    scroll-margin-top: calc(var(--nav-h) + 20px);
+    transition: box-shadow .25s ease;
+  }
+  .card:hover { box-shadow: var(--shadow-hi); }
+
+  /* ---------- Subheads inside a section ---------- */
+  .card h3 {
+    font-size: 1.35rem; font-weight: 500; letter-spacing: 1.6px; text-transform: uppercase;
+    color: var(--ink);
+    margin: 46px 0 12px; padding-bottom: 10px; border-bottom: 1px solid var(--line);
+    scroll-margin-top: calc(var(--nav-h) + 20px);
+  }
+  .card h3:first-of-type { margin-top: 0; }
+  .card p { margin-bottom: 14px; max-width: 74ch; font-size: 1.02rem; }
+  #about .card p,
+  #thinking-spatially .card p {
+    max-width: none;
+    text-align: justify;
+  }
+
+  /* ---------- Navigation ---------- */
+  .site-nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    height: var(--nav-h);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 30px;
+    color: #fff;
+    background: linear-gradient(180deg, rgba(10,11,13,0.55) 0%, rgba(10,11,13,0) 100%);
+    transition: background .3s ease, color .3s ease, box-shadow .3s ease;
+  }
+  /* solid state — hairline + shadow appear only here, never over the hero */
+  .site-nav.solid {
+    color: #f2efe8;
+    background: rgba(23, 25, 29, 0.96);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 1px 0 var(--line-d), 0 4px 18px rgba(0,0,0,0.35);
+  }
+  .brand {
+    font-family: "Oswald", sans-serif; font-weight: 600; font-size: 1rem;
+    letter-spacing: 2.5px; text-transform: uppercase;
+    color: inherit; text-decoration: none; white-space: nowrap;
+  }
+  .brand span { color: #f0b28f; }
+  .site-nav.solid .brand span { color: var(--accent-l); }
+
+  .nav-links { display: flex; gap: 2px; list-style: none; align-items: center; }
+  .nav-links > li { position: relative; }
+  .nav-links a, .nav-links button {
+    font-family: "Oswald", sans-serif; font-size: 0.9rem; font-weight: 400;
+    letter-spacing: 1.6px; text-transform: uppercase;
+    color: inherit; background: none; border: none; cursor: pointer;
+    padding: 9px 13px; text-decoration: none; display: block; border-radius: var(--r);
+  }
+  .nav-links a:hover, .nav-links button:hover { background: rgba(224,128,76,0.16); color: var(--accent-l); }
+  .site-nav:not(.solid) .nav-links a:hover,
+  .site-nav:not(.solid) .nav-links button:hover { color: #ffd9c4; background: rgba(255,255,255,0.14); }
+  .nav-links a.active { color: var(--accent-l); font-weight: 500; }
+  .site-nav:not(.solid) .nav-links a.active { color: #ffd9c4; }
+
+  .dropdown-menu {
+    display: none; position: absolute; top: 100%; right: 0; min-width: 340px;
+    background: var(--bg-2); border: 1px solid var(--line-d); border-top: 3px solid var(--accent-l);
+    border-radius: var(--r); box-shadow: var(--shadow-hi);
+    padding: 6px 0; list-style: none;
+  }
+  .dropdown.open .dropdown-menu { display: block; }
+  .dropdown-menu a {
+    font-family: "Oswald", sans-serif; font-size: 0.86rem; letter-spacing: 1.2px;
+    text-transform: uppercase; color: #e9e5dd;
+    padding: 10px 18px; border-bottom: 1px solid var(--line-d); border-radius: 0;
+  }
+  .dropdown-menu li:last-child a { border-bottom: none; }
+  .dropdown-menu a:hover { background: rgba(224,128,76,0.14); color: #ffcda8; }
+  .caret { font-size: 0.7rem; margin-left: 5px; }
+
+  .menu-toggle {
+    display: none; background: none; border: none; cursor: pointer;
+    font-size: 1.4rem; color: inherit; line-height: 1;
+  }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    height: 100vh; min-height: 580px;
+    background: #101215 url("images/hero.png") center / cover no-repeat;
+    position: relative; display: flex; align-items: flex-end;
+  }
+  /* scrim: dark at top for nav legibility, dark at bottom for the title */
+  .hero::before {
+    content: ""; position: absolute; inset: 0;
+    background:
+      linear-gradient(180deg, rgba(10,11,13,0.55) 0%, rgba(10,11,13,0) 28%),
+      linear-gradient(0deg, rgba(10,11,13,0.80) 0%, rgba(10,11,13,0.25) 38%, rgba(10,11,13,0) 62%);
+  }
+  .hero-content {
+    position: relative; color: #fff; padding: 0 28px 84px;
+    max-width: 1140px; margin: 0 auto; width: 100%;
+  }
+  .hero-content h1 {
+    font-size: clamp(2.4rem, 7vw, 5.2rem); font-weight: 500;
+    letter-spacing: 5px; text-transform: uppercase; line-height: 1.04;
+    text-shadow: 0 2px 30px rgba(0,0,0,0.6);
+  }
+  .hero-content .tagline {
+    font-family: "Oswald", sans-serif; font-size: clamp(1rem, 2.4vw, 1.5rem);
+    font-weight: 300; letter-spacing: 5px; text-transform: uppercase;
+    opacity: 0.95; margin-top: 12px;
+    text-shadow: 0 2px 20px rgba(0,0,0,0.6);
+  }
+  .hero-rule { width: 84px; height: 3px; background: var(--accent-l); margin: 20px 0 0; border-radius: 2px; }
+
+  .scroll-cue {
+    position: absolute; bottom: 26px; right: 30px;
+    color: #cfcabf; font-family: "Oswald", sans-serif; font-size: 0.8rem;
+    letter-spacing: 3px; text-transform: uppercase; text-decoration: none;
+    text-shadow: 0 1px 12px rgba(0,0,0,0.7);
+  }
+  .scroll-cue:hover { color: var(--accent-l); }
+
+  /* ---------- Quote & figure ---------- */
+  blockquote {
+    margin: 30px 0; padding: 24px 34px; background: #f2efe8;
+    border-left: 5px solid var(--accent); border-radius: 0 var(--r) var(--r) 0;
+    font-size: 1.25rem; font-style: italic; color: var(--ink);
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+  blockquote cite {
+    display: block; margin-top: 12px; font-style: normal; font-size: 0.82rem;
+    color: var(--muted); font-family: "Oswald", sans-serif; letter-spacing: 1.4px; text-transform: uppercase;
+  }
+  figure { margin: 30px 0; }
+  figcaption {
+    font-size: 0.88rem; color: var(--muted); margin-top: 10px;
+    padding-top: 8px; border-top: 1px solid var(--line);
+  }
+  #thinking-spatially figure img { margin-inline: auto; }
+  #thinking-spatially figcaption { text-align: center; }
+
+  /* ---------- Table ---------- */
+  table {
+    width: 100%; border-collapse: separate; border-spacing: 0; margin: 22px 0 6px;
+    font-size: 0.98rem; border: 1px solid var(--line); border-radius: var(--r); overflow: hidden;
+  }
+  th, td { padding: 13px 15px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); border-right: 1px solid var(--line); }
+  tr > *:last-child { border-right: none; }
+  tbody tr:last-child > * { border-bottom: none; }
+  th {
+    background: var(--ink); color: #f2efe8; font-family: "Oswald", sans-serif;
+    font-weight: 500; letter-spacing: 1.6px; text-transform: uppercase; font-size: 0.85rem;
+  }
+  tbody th { background: var(--accent-soft); color: var(--accent); border-right: 1px solid var(--line); width: 170px; }
+  tbody tr:nth-child(even) td { background: #f6f3ed; }
+
+  /* ---------- Projects ---------- */
+  .project { padding-top: 40px; margin-bottom: 90px;}
+  .project h3 {
+    font-size: clamp(1.5rem, 3.4vw, 2.1rem); font-weight: 500;
+    letter-spacing: 1.2px; text-transform: none; line-height: 1.2; color: var(--ink);
+    margin: 0 0 26px; padding-bottom: 14px; border-bottom: 2px solid var(--ink);
+    scroll-margin-top: calc(var(--nav-h) + 20px);
+  }
+  .project h3 .pnum { color: var(--accent); font-weight: 600; }
+
+  .maps { display: flex; flex-direction: column; gap: 40px; margin: 0 0 34px; }
+  .maps figure { margin: 0; }
+  .maps img {
+    width: 100%; border: 1px solid var(--line); border-radius: var(--r);
+    box-shadow: var(--shadow); cursor: zoom-in; transition: box-shadow .25s ease;
+  }
+  .maps img:hover { box-shadow: var(--shadow-hi); }
+
+  .project-details {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 28px 44px;
+    margin-top: 28px; padding-top: 28px; border-top: 1px solid var(--line);
+  }
+  .project-details h4 {
+    font-family: "Oswald", sans-serif; font-size: 0.82rem; font-weight: 600;
+    letter-spacing: 2px; text-transform: uppercase; color: var(--accent);
+    margin-bottom: 8px;
+  }
+  .project-details p { font-size: 1rem; margin-bottom: 0; }
+
+  .hint { font-size: 0.88rem; color: #9aa0a8; font-style: italic; }
+
+  /* ---------- Lightbox ---------- */
+  .lightbox {
+    display: none; position: fixed; inset: 0; z-index: 2000;
+    background: rgba(8,9,11,0.95); align-items: center; justify-content: center; cursor: zoom-out;
+  }
+  .lightbox.show { display: flex; }
+  .lightbox img { max-width: 95vw; max-height: 92vh; border-radius: var(--r); }
+
+  /* ---------- Footer ---------- */
+  footer {
+    border-top: 1px solid var(--line-d); margin-top: 50px;
+    color: #9aa0a8; text-align: center; padding: 34px 24px 64px; font-size: 0.9rem;
+  }
+  footer a { color: var(--accent-l); }
+
+  /* ---------- Mobile ---------- */
+  @media (max-width: 860px) {
+    .menu-toggle { display: block; }
+    .site-nav { background: rgba(23,25,29,0.98); color: #f2efe8; }
+    .site-nav:not(.solid) .brand span { color: var(--accent-l); }
+    .site-nav:not(.solid) .nav-links a:hover { color: var(--accent-l); background: rgba(224,128,76,0.14); }
+    .site-nav:not(.solid) .nav-links a.active { color: var(--accent-l); }
+    .nav-links {
+      display: none; position: absolute; top: var(--nav-h); left: 0; right: 0;
+      flex-direction: column; align-items: stretch; gap: 0;
+      background: var(--bg-2); border-bottom: 1px solid var(--line-d); padding: 6px 18px 14px;
+      max-height: calc(100vh - var(--nav-h)); overflow-y: auto;
+      box-shadow: var(--shadow-hi);
+    }
+    body.nav-open .nav-links { display: flex; }
+    .dropdown-menu {
+      position: static; box-shadow: none; border: none; border-left: 2px solid var(--line-d);
+      min-width: 0; margin: 4px 0 8px; padding: 0;
+    }
+    .dropdown-menu a { padding: 8px 12px; }
+    .project-details { grid-template-columns: 1fr; gap: 22px; }
+    .card { padding: 20px 20px; }
+    section { padding: 40px 0; }
+    .hero-content { padding: 0 20px 70px; }
+    .hero-content h1 { letter-spacing: 3px; }
+    .hero-content .tagline { letter-spacing: 3px; }
+    .section-head h2 { font-size: 1.6rem; letter-spacing: 2px; }
+    .section-head .num { padding: 9px 13px; font-size: 0.95rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= NAVIGATION ================= -->
+<nav class="site-nav" id="nav">
+  <a class="brand" href="#top">Nils Bergmann <span>| GIS Portfolio</span></a>
+  <button class="menu-toggle" aria-label="Toggle menu">☰</button>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#thinking-spatially">Thinking Spatially</a></li>
+    <li class="dropdown">
+      <button href="#projects">Projects <span class="caret">▾</span></button>
+      <ul class="dropdown-menu">
+        <li><a href="#project-1">Project 1 — The Points Around Us</a></li>
+        <li><a href="#project-2">Project 2 — Water and Districts in Freiburg</a></li>
+        <li><a href="#project-3">Project 3 — Buildings and Water</a></li>
+        <li><a href="#project-4">Project 4 — Answering Spatial Questions: Selection Tools</a></li>
+        <li><a href="#project-5">Project 5 — Quantifying Spatial Relationships</a></li>
+        <li><a href="#project-6">Project 6 — Analyzing Land Use</a></li>
+        <li><a href="#project-7">Project 7 — Satellite Imagery: NDVI Analysis</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+
+<!-- ================= HERO ================= -->
+<header class="hero" id="top">
+  <div class="hero-content">
+    <h1>GIS Course Portfolio</h1>
+    <p class="tagline">Nils Bergmann</p>
+    <div class="hero-rule"></div>
+  </div>
+  <a class="scroll-cue" href="#about">Scroll ↓</a>
+</header>
+
+<!-- ================= ABOUT ================= -->
+<section id="about">
+  <div class="container">
+    <div class="section-head">
+      <span class="num">01</span>
+      <h2>About</h2>
+    </div>
+    <div class="card">
+      <h3>Who I Am</h3>
+      <p>Hello! I'm glad you have found your way to my GIS portfolio. My name is Nils, I am a BA student in the Liberal Arts and Sciences Program at the University College Freiburg, majoring in Governance. Despite (or perhaps because of) my academic specialization in everything political, I have a deep passion for maps. I find them to be fascinating and intriguing representations of our world, our relation to it and to one another. The work done in this GIS class has allowed me to understand maps much better and to learn the skills necessar for creatign meaningful maps myself. I am excited to share my work - thus far - with you! Enjoy!</p>
+
+      <h3>The Class</h3>
+      <p>Geographical Information Systems (GIS) - Dr. Ayobami Badiru, Winter Semester 2025/26. This course covered the basic skills and concepts of GIS, including spatial data analysis and map design.</p>
+
+      <h3>How This Portfolio Is Organized</h3>
+      <p>Below you will find a series of projects that demonstrate my learning of GIS and spatial analysis techniques. Each project includes a single or multiple maps I created and a short explanation of its context. The menubar in the top right corner allows you to jump to any section. Clicking a map will display it in full size.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= THINKING SPATIALLY ================= -->
+<section id="thinking-spatially">
+  <div class="container">
+    <div class="section-head">
+      <span class="num">02</span>
+      <h2>Thinking Spatially</h2>
+    </div>
+    <div class="card">
+      <h3>A Definition of Geographic Thinking</h3>
+      <blockquote>
+        "If geography is prose, maps are iconography."
+        <cite>— Lennart Meri, Hõbevalge (Silver White), 1976</cite>
+      </blockquote>
+
+      <h3>What Is Geographic Thinking?</h3>
+      <p>To me, maps have a two-fold function. They are the scientific instrument that offers proof of truth for measurable spatial relationships between objects and ideas in the world. They are also a visual tool to communicate that very world through symbols: lines, shapes, dots, colors, and patterns represent things such as roads, borders, buildings, or vegetation. But the scarcity of visual attention and the inherently finite cartographic space dictates decision. A map cannot effectively show everything about a place at once. The author of a mpa must select, highlight, reduce, omit and distort the three-dimensional physical world onto a plane, whether screen or paper. And thus, a map is not a neutral picture of reality but a visual interpretation of how humans prioritize, select, measure, organize, and assign meaning to space. In a way then, to tell the truth, a map must lie.</p>
+
+      <h3>How It Shaped My Approach to Maps</h3>
+      <p>I find the quote above all the more fascinating in the context of its author. Lennart Meri was President of Estonia from 1992 to 2001, and the quote comes from a book about Baltic and Northern European history. In the wake of World War II, the German and Soviet occupations redrew borders on maps. In parallel, the people and their institutions and culture were  disempowered or removed. Meri and his family were deported to Siberia. He became a writer and film director and, following the collapse of the Soviet Union, he was among those pursuing the restoration of his country’s independence as president.
+        To me, the quote suggests that whoever controls the story of a place, also holds the pen and draws the borders. And once drawn in ink on paper and marked with stones, signs, and fences out there, those borders become the basis for claims about who does and who does not belong where, as much as about the land itself. Not only do I think does Meri and this quote speak to some of the epochal struggles and forces of our time. At heart, it reminds us that geographical thinking goes far beyond the rather comfortable idea that maps are simply scaled-down images of our all reality. It remind us that maps are intentional interpretations of reality. And it should encourage us to scrutinize what maps foreground, what they omit, and whose perspectives and purposes they serve. </p>
+
+      <figure>
+        <img class="zoomable" src="images/geographic-thinking.png" alt="Illustrating geographic thinking">
+        <figcaption>Time Line, 1968 (1978), Dennis Oppenheim, National Gallery of Art
+
+</figcaption>
+      </figure>
+
+      <h3>Types of Space</h3>
+      <table>
+        <thead><tr><th>Type of Space</th><th>Definition</th><th>Example</th></tr></thead>
+        <tbody>
+          <tr>
+            <th>Absolute</th>
+            <td>Space as a fixed, objective grid of independently measurable coordinates.</td>
+            <td>A point at a given latitude/longitude (e.g., 48.137° N, 11.575° E). A parcel boundary in a cadaster.</td>
+          </tr>
+          <tr>
+            <th>Relative</th>
+            <td>Space measured relative to other places, e.g. through distance, travel time, cost, or experience rather than geographic coordinates.</td>
+            <td>"The library is a 10-minute walk from campus". Two cities far apart in distance but close by train.</td>
+          </tr>
+          <tr>
+            <th>Relational</th>
+            <td>Space defined by connections or relations, flows, and relationships between places rather than by distance.</td>
+            <td>Commuter flows, migration networks, supply chains, or social ties linking places.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROJECTS ================= -->
+<section id="projects">
+  <div class="container">
+    <div class="section-head">
+      <span class="num">03</span>
+      <h2>Projects</h2>
+    </div>
+
+    <!-- ============ PROJECT 1 — 2 maps ============ -->
+    <article class="card project" id="project-1">
+      <h3><span class="pnum">Project 1</span> — The Points Around Us</h3>
+      <div class="maps">
+        <figure>
+          <img class="zoomable" src="images/project-1.png" alt="Map 1 for The Points Around Us">
+          <figcaption>Map 1: Benches on the old cemetery</figcaption>
+        </figure>
+        <figure>
+          <img class="zoomable" src="images/project-1b.png" alt="Map 2 for The Points Around Us">
+          <figcaption>Map 2: Trees around our classroom</figcaption>
+        </figure>
+      </div>
+      <div class="project-details">
+        <div><h4>Objective</h4><p>Understand point data and corresponding landscape features. Build an attribute table and collect point data. Create a point layer and map printoutin QGIS </p></div>
+        <div><h4>Data &amp; Methods</h4><p>Attribute table with point data (including phone-collected GPS data). Data Source Manager for CSV file import and SHP file saving. QuickMapServices plugin for satellite imagery. Print layout manager (key map features including scale, legend, coordinate grid, attribute table).</p></div>
+        <div><h4>Challenges</h4><p>Navigating the QGIS interface and the many functions available. Solved with considerable amounts of practice and patience.</p></div>
+        <div><h4>Reflection</h4><p>I learned the initially tricky but essential fundamentals of working with the QGIS software environment, including directory organization and file managing. I would improve the heading of the attribute table in map 1 to display reader-friendly category names rather than the ones assigned by me during data collection. </p></div>
+      </div>
+    </article>
+
+    <!-- ============ PROJECT 2 — 1 map ============ -->
+    <article class="card project" id="project-2">
+      <h3><span class="pnum">Project 2</span> — Water and Districts in Freiburg</h3>
+      <div class="maps">
+        <figure>
+          <img class="zoomable" src="images/project-2.png" alt="Map for Water and Districts in Freiburg">
+          <figcaption>Map 3: Waterways and Waterbodies in Freiburg</figcaption>
+        </figure>
+      </div>
+      <div class="project-details">
+        <div><h4>Objective</h4><p>Learn to work with vector data (lines and polygons) and multiple data sources to create a thematic map of Freiburg. Learn to use geoproessing tools (clipping).</p></div>
+        <div><h4>Data &amp; Methods</h4><p>City districts dataset (daten.bw) and water dataset (geofabrik.de). "Clipping" (vector geoprocessing tool). </p></div>
+        <div><h4>Challenges</h4><p>Determining which QGIS function (e.g. buffered single labels placed around centroid) allows me to access information in the dataset for display, such as waterbody/waterway names. Gradually discovering more varied settings and possibilities for customization. Then making intentional and directional choices of which information to display given the spatial constraints and questions at hand.</p></div>
+        <div><h4>Reflection</h4><p>Although we did not spend much time on coordinate reference systems in class and some details remained obscure, I learned to adjust the CRS to UTM to allow for spatial anlysis in metric units.</p></div>
+      </div>
+    </article>
+
+    <!-- ============ PROJECT 3 — 1 map ============ -->
+    <article class="card project" id="project-3">
+      <h3><span class="pnum">Project 3</span> — Buildings and Water</h3>
+      <div class="maps">
+        <figure>
+          <img class="zoomable" src="images/project-3.png" alt="Map for Buildings and Water">
+          <figcaption>✏️ Map 4: Buildings around water in Freiburg-Zähringen</figcaption>
+        </figure>
+      </div>
+      <div class="project-details">
+        <div><h4>Objective</h4><p>Learn to work with more geoprocessing tools to answer the following spatial questions using selection tools: For a chosen district, a) which area is within xm of distance to waterways? b) which area is within xm of distance to waterbodies? c) Which buildings are in these two defined areas?</p></div>
+        <div><h4>Data &amp; Methods</h4><p>City districts dataset (daten.bw), water and building datasets (geofabrik.de). "Buffer", "Union", "Dissolve", (vector geoprocessing tools). "Select by Expression" (in attribute table), "Filter" (in attribute table).</p></div>
+        <div><h4>Challenges</h4><p>Answering the spatial questions required applying several QGIS functions to several layers in sequence. It was challenging to keep track of the progress and its results and maintaing an organized workspace in QGIS.</p></div>
+        <div><h4>Reflection</h4><p>Once in the print layout manager, the map grid assumed local coordinates (noticable in the axes running from 0 to 200) rather than the expected UTM coordinates. Whether this was a bug remained unclear but no fix was found. The only option to fix would have been to restart the process from scratch in a clean project.</p></div>
+      </div>
+    </article>
+
+    <!-- ============ PROJECT 4 — 3 maps ============ -->
+    <article class="card project" id="project-4">
+      <h3><span class="pnum">Project 4</span> — Answering Spatial Questions: Selection Tools</h3>
+      <div class="maps">
+        <figure>
+          <img class="zoomable" src="images/project-4.png" alt="Map 1 for Answering Spatial Questions">
+          <figcaption>Map 5: School and hospital buildings around water in Freiburg Herdern-Nord</figcaption>
+        </figure>
+        <figure>
+          <img class="zoomable" src="images/project-4b.png" alt="Map 2 for Answering Spatial Questions">
+          <figcaption>Map 6: Religious buildings around water in Freiburg Herdern-Nord</figcaption>
+        </figure>
+        <figure>
+          <img class="zoomable" src="images/project-4c.png" alt="Map 3 for Answering Spatial Questions">
+          <figcaption>Map 7: All city districts along the Dreisam river</figcaption>
+        </figure>
+      </div>
+      <div class="project-details">
+        <div><h4>Objective</h4><p>Create thematic maps of waterbodies/waterways and buildings in Freiburg using selection tools to answer the following spatial questions: For a chosen district, a) which schools and hospitals are within 100m of distance to water? b) which religious buildings are between 50 and 150m of distance to water? c) which districts are crossed by the Dreisam river?</p></div>
+        <div><h4>Data &amp; Methods</h4><p>City districts dataset (daten.bw), water and building datasets (geofabrik.de). "Buffer", "Union" and "Dissolve" (vector geoprocessing tools). "Select by Expression"(in attribute table) and " Filter" (in attribute table).</p></div>
+        <div><h4>Challenges</h4><p>This project doubled-down on the use of selection tools. While it did not introduce any new tools, it combined those I applied in the previous project in more complex ways, altering the order or extent of application and requiring familirization with the structure of th datasets to identify the correct features for selection.</p></div>
+        <div><h4>Reflection</h4><p>Working on this project, I initially felt high friction with finding adequate pathways for answering the spatial questions but gradually eased into it. It was rewarding to use the large datasets for quite focused questions and narrowing down on them step by step. </p></div>
+      </div>
+    </article>
+
+    <!-- ============ PROJECT 5 — 1 map ============ -->
+    <article class="card project" id="project-5">
+      <h3><span class="pnum">Project 5</span> — Quantifying Spatial Relationships</h3>
+      <div class="maps">
+        <figure>
+          <img class="zoomable" src="images/project-5.png" alt="Map for Quantifying Spatial Relationships">
+          <figcaption>Map 8: Analysis of water and university buildings in Freiburg-Neuburg</figcaption>
+        </figure>
+      </div>
+      <div class="project-details">
+        <div><h4>Objective</h4><p>Compute the area of spatial features in QGIS. Calculate the area affected by a proximity buffer. Determine the share of area of a neighboorhood in relation to the entire city. Generate centroids from building polygons for points-based analysis. Count features inside polygons. Answer the following spatial questions: For a chosen district, a) what is the its area? b) what percentage of the district's area lies within 50m of water? c) how many university buildings are located in this district?</p></div>
+        <div><h4>Data &amp; Methods</h4><p>City districts dataset (daten.bw), water and building dataset (geofabrik.de). "Field Calculator" (in attribute table) to write expressions for area calculation and area share calculation. "Basic Statistics for Fields" (vector analysis tool) for area calculation. "Centroids" (vector geometry tool) and "Count Points in Polygon" (vector analysis tool) to count quantities.</p></div>
+        <div><h4>Challenges</h4><p>Working on this project was rather smooth. Yet, it was challenging to keep track of my progress and the steps I performed as I narrowed down on the question. Writing myself a step-by-stepalgorithm to follow for similar tasks would be helpful.</p></div>
+        <div><h4>Reflection</h4><p>It was pleasant to run calculations! Working on this project really showed me the value of spatial analysis that combines both visualization with quantified results. The calculations were rather straightforward, but nonetheless it was quite helpful to be performign them within the visual environemnt of QGIS that allowed me to trace and confirm results.</p></div>
+      </div>
+    </article>
+
+    <!-- ============ PROJECT 6 — 2 maps ============ -->
+    <article class="card project" id="project-6">
+      <h3><span class="pnum">Project 6</span> — Analyzing Land Use</h3>
+      <div class="maps">
+        <figure>
+          <img class="zoomable" src="images/project-6.png" alt="Map 1 for Analyzing Land Use">
+          <figcaption>Map 9: Specific land use analysis of Freiburg</figcaption>
+        </figure>
+        <figure>
+          <img class="zoomable" src="images/project-6b.png" alt="Map 2 for Analyzing Land Use">
+          <figcaption>Map 10: Land use analysis of Freiburg-Hochdorf</figcaption>
+        </figure>
+      </div>
+      <div class="project-details">
+        <div><h4>Objective</h4><p>Adding and preparing landuse layers with categorized symbology. Applying QGIS vector tools. Formulating, answering and interpreting spatial questions on land use patterns. Which districts have the highest shares of commercial/retail land use? For the chosen district of Freiburg-Hochdorf, a) what is the district size? b) what are the largest land use categories by size and share?</p></div>
+        <div><h4>Data &amp; Methods</h4><p>City districts dataset (daten.bw), landuse dataset (geofabrik.de). "Basic Statistics for Fields" (vector analysis tool). "Intersection" (vector geoprocessing tool) to clip land use geometry to district boundaries. "Field Calculator" (in attribute table) for area calculation. "Filter" (in attribute table) for land use type selection. "Select by Expression" (in attribute table) to select several land use types, e.g. all "natural/green". "Statistics by Categories" (vector analysis tool) for land use type analysis by district.</p></div>
+        <div><h4>Challenges</h4><p>Creating the map printout designs was one of the most elaborate and time-consumign steps of the workflow across most projects. I return to this point here because I switched up a seemingly minor detail to many of the previous projects: I changed the background map layer from Opentopomap to OSM VersaTiles Graybeard, after spending considerable amount of time on the QuickMapServices plugin. Despite my liking to it, the Opentopomap come with limitations of how far I could zoom-in and it felt noisy and distracting to the focal point of the maps, even with reduced opacity. All this brings me to an overarching point: spatial analysis requires as much diligent scientific inquiry using analytical tools as it does deliberate and directional choices about map design, which ultimately is the currency of spatial communication.</p></div>
+        <div><h4>Reflection</h4><p>Working on this project felt like coming full-circle to much of where my fascination for maps began: geography class! For me, staring at and analyzing landuse maps was among the most interesting and engrossing experiences of middle and high school. Creating them myself now was all the more rewarding. And so, discovering the spectral color presets for categorized symbology and ending up with a visually appealing legend for map 10 was highly satisfying.</p></div>
+      </div>
+    </article>
+
+    <!-- ============ PROJECT 7 — 1 map ============ -->
+    <article class="card project" id="project-7">
+      <h3><span class="pnum">Project 7</span> — Satellite Imagery: NDVI Analysis</h3>
+      <div class="maps">
+        <figure>
+          <img class="zoomable" src="images/project-7.png" alt="Map for NDVI Analysis">
+          <figcaption>Map 11: NDVI analysis of Freiburg</figcaption>
+        </figure>
+      </div>
+      <div class="project-details">
+        <div><h4>Objective</h4><p>Understand raster data and its differences to vector data. Understand satellite imagery, file structure, resolution, and spectral bands. Access Sentinel-2 satellite imagery from the Copernicus Data Space. Calculate and visualize NDVI (Normalized Difference Vegetation Index).</p></div>
+        <div><h4>Data &amp; Methods</h4><p>Selected satellite imagery (dataspace.copernicus.eu), City districts dataset (daten.bw). Adding (via browser) and clipping (by setting "Extent" to city districts in "Save Raster Layer as") raster data. Changing symbology for enhanced appearance. "Raster Calculator" for NDVI calculation. </p></div>
+        <div><h4>Challenges</h4><p>Having familiarized myself with vector data over the course of the preceding projects, the transition to raster data was not too bumpy and generally exciting. I was surprised about the plethora of publically availablesatellite imagery - though much of it was unlike the tailored satellite imagery we encounter in navigation apps on a regular basis (e.g. cloudcover).</p></div>
+        <div><h4>Reflection</h4><p>This project was intended to be expanded upon with work on "Unsupervised Classification". However, both available plugins and QGIS native equivalents did not work as expected, likely due to a combination of QGIS version, plugin compatibilities and missing Python dependencies. Tbc :)</p></div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<footer>
+  <p>Nils Bergmann — GIS Course Portfolio, 2026. Hosted with <a href="https://pages.github.com" target="_blank" rel="noopener">GitHub Pages</a>.</p>
+</footer>
+
+<!-- Full-size map viewer -->
+<div class="lightbox" id="lightbox" aria-hidden="true"><img src="" alt="Full-size map"></div>
+
+<script>
+  // Nav: transparent over hero → solid after scrolling past it
+  const nav = document.getElementById('nav');
+  const hero = document.querySelector('.hero');
+  function updateNav() {
+    nav.classList.toggle('solid', window.scrollY > (hero.offsetHeight - 80));
+  }
+  window.addEventListener('scroll', updateNav, { passive: true });
+  window.addEventListener('resize', updateNav);
+  updateNav();
+
+  // Mobile menu
+  const menuToggle = document.querySelector('.menu-toggle');
+  menuToggle.addEventListener('click', () => document.body.classList.toggle('nav-open'));
+
+  // Projects dropdown
+  document.querySelectorAll('.dropdown > button').forEach(btn => {
+    btn.addEventListener('click', e => {
+      e.stopPropagation();
+      const li = btn.parentElement;
+      document.querySelectorAll('.dropdown.open').forEach(d => { if (d !== li) d.classList.remove('open'); });
+      li.classList.toggle('open');
+    });
+    btn.addEventListener('mouseenter', () => { if (window.innerWidth > 860) btn.parentElement.add('open'); });
+  });
+  document.querySelectorAll('.dropdown').forEach(li =>
+    li.addEventListener('mouseleave', () => { if (window.innerWidth > 860) li.classList.remove('open'); })
+  );
+  document.addEventListener('click', () =>
+    document.querySelectorAll('.dropdown.open').forEach(d => d.classList.remove('open'))
+  );
+  document.querySelectorAll('.nav-links a').forEach(a =>
+    a.addEventListener('click', () => {
+      document.body.classList.remove('nav-open');
+      document.querySelectorAll('.dropdown.open').forEach(d => d.classList.remove('open'));
+    })
+  );
+
+  // Highlight current section in menu while scrolling
+  const navAnchors = [...document.querySelectorAll('.nav-links a[href^="#"]')];
+  const targets = navAnchors.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  function updateSpy() {
+    let current = null;
+    for (const t of targets) if (t.getBoundingClientRect().top <= 120) current = t;
+    navAnchors.forEach(a => a.classList.toggle('active', current && a.getAttribute('href') === '#' + current.id));
+  }
+  window.addEventListener('scroll', updateSpy, { passive: true });
+  updateSpy();
+
+  // Lightbox
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = lightbox.querySelector('img');
+  document.querySelectorAll('.zoomable').forEach(img =>
+    img.addEventListener('click', () => { lightboxImg.src = img.src; lightbox.classList.add('show'); })
+  );
+  lightbox.addEventListener('click', () => lightbox.classList.remove('show'));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') lightbox.classList.remove('show'); });
+</script>
+</body>
+</html>
